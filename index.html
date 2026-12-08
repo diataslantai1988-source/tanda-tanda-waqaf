@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MPI PAI Kelas 9 - Tanda-Tanda Waqaf</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Family & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              850: '#064e3b',
+              900: '#022c22',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            arabic: ['Amiri', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background: radial-gradient(circle at top center, #064e3b 0%, #022c22 100%);
+      min-height: 100vh;
+      color: #f8fafc;
+      user-select: none;
+    }
+    
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+    
+    .glass-card-light {
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      line-height: 1.8;
+    }
+
+    /* Animation effects */
+    .fade-in {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(2, 44, 34, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f59e0b;
+      border-radius: 4px;
+    }
+
+    /* Interactive touch feedback for PID Screen */
+    .touch-btn {
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+    .touch-btn:active {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden text-slate-100 flex flex-col min-h-screen justify-between">
+
+  <!-- Top Navigation Header (Visible when logged in) -->
+  <header id="app-header" class="hidden sticky top-0 z-50 glass-card border-b border-emerald-500/30 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-gold-500 to-amber-300 flex items-center justify-center text-emerald-950 font-bold text-lg shadow-lg">
+          <i class="fa-solid fa-book-quran"></i>
+        </div>
+        <div>
+          <h1 class="text-base font-bold text-emerald-300 leading-none">MPI PAI Kelas 9</h1>
+          <p class="text-xs text-slate-300">Tanda-Tanda Waqaf Al-Qur'an</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto py-1 max-w-full">
+        <button onclick="switchTab('materi')" id="nav-materi" class="touch-btn nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 bg-emerald-600 text-white shadow">
+          <i class="fa-solid fa-book-open"></i> <span>Materi</span>
+        </button>
+        <button onclick="switchTab('game')" id="nav-game" class="touch-btn nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 hover:bg-emerald-800/60 text-slate-300">
+          <i class="fa-solid fa-gamepad"></i> <span>Game Edukasi</span>
+        </button>
+        <button onclick="switchTab('latihan')" id="nav-latihan" class="touch-btn nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 hover:bg-emerald-800/60 text-slate-300">
+          <i class="fa-solid fa-pen-to-square"></i> <span>Soal Latihan</span>
+        </button>
+        <button onclick="switchTab('refleksi')" id="nav-refleksi" class="touch-btn nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 hover:bg-emerald-800/60 text-slate-300">
+          <i class="fa-solid fa-heart-pulse"></i> <span>Refleksi</span>
+        </button>
+        <button onclick="switchTab('identitas')" id="nav-identitas" class="touch-btn nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 hover:bg-emerald-800/60 text-slate-300">
+          <i class="fa-solid fa-address-card"></i> <span>Info Guru</span>
+        </button>
+      </nav>
+
+      <!-- Student Profile & Sound Toggle -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleAudio()" id="audio-btn" class="touch-btn p-2 rounded-lg bg-emerald-900/80 border border-emerald-500/40 text-gold-400 hover:text-gold-300" title="Efek Suara">
+          <i class="fa-solid fa-volume-high text-base"></i>
+        </button>
+        <div class="text-right hidden sm:block border-l border-emerald-700/50 pl-3">
+          <div id="user-display-name" class="text-xs font-bold text-gold-400">Siswa</div>
+          <div id="user-display-no" class="text-[10px] text-slate-300">No. Absen: -</div>
+        </div>
+        <button onclick="logout()" class="touch-btn text-xs bg-red-500/20 hover:bg-red-500/40 text-red-300 border border-red-500/40 px-2.5 py-1.5 rounded-lg">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow flex items-center justify-center p-3 sm:p-6 max-w-7xl mx-auto w-full">
+
+    <!-- 1. HALAMAN LOGIN -->
+    <section id="page-login" class="w-full max-w-md fade-in my-auto">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 text-center border-t-4 border-t-gold-500 shadow-2xl relative overflow-hidden">
+        <!-- Islamic Pattern Ornament Accent -->
+        <div class="absolute -right-10 -top-10 text-emerald-500/10 text-9xl pointer-events-none">
+          <i class="fa-solid fa-star-and-crescent"></i>
+        </div>
+        
+        <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-emerald-600 to-emerald-900 border-2 border-gold-400 flex items-center justify-center shadow-lg">
+          <i class="fa-solid fa-book-quran text-4xl text-gold-400"></i>
+        </div>
+
+        <h2 class="text-2xl font-extrabold text-white tracking-tight">MEDIA PEMBELAJARAN INTERAKTIF</h2>
+        <p class="text-xs text-emerald-300 font-medium mt-1 uppercase tracking-wider">PAI & Budi Pekerti Kelas 9 - Semester 1</p>
+        
+        <div class="my-5 p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/30">
+          <h3 class="text-lg font-bold text-gold-400 font-arabic">تَنْدَا-تَنْدَا وَقَفْ</h3>
+          <p class="text-xs text-slate-300 mt-1">Panduan Berhenti & Melanjutkan Bacaan Al-Qur'an</p>
+        </div>
+
+        <form onsubmit="handleLogin(event)" class="space-y-4 text-left">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Nama Lengkap Siswa</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-emerald-400">
+                <i class="fa-solid fa-user"></i>
+              </span>
+              <input type="text" id="input-nama" required placeholder="Masukkan Nama Siswa..." 
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-emerald-500/40 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Nomor Presensi / Absen</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-emerald-400">
+                <i class="fa-solid fa-list-ol"></i>
+              </span>
+              <input type="number" id="input-absen" required min="1" max="50" placeholder="Contoh: 12" 
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/80 border border-emerald-500/40 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm">
+            </div>
+          </div>
+
+          <button type="submit" class="touch-btn w-full py-3 px-4 rounded-xl font-bold text-emerald-950 bg-gradient-to-r from-gold-400 via-amber-400 to-gold-500 hover:brightness-110 shadow-lg shadow-gold-500/20 text-base flex items-center justify-center space-x-2 mt-2">
+            <span>MASUK BERSAMA SISWA</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="mt-6 pt-4 border-t border-slate-700/50 text-[11px] text-slate-400 text-center">
+          Karya: <span class="text-gold-400 font-semibold">Mujiburahman, S.Pd.I</span> | SMPN 1 Kelp. Barat
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN MATERI (Sesuai Infografis) -->
+    <section id="page-materi" class="w-full hidden fade-in space-y-6">
+      
+      <!-- Banner Judul Materi -->
+      <div class="glass-card rounded-2xl p-6 border-l-4 border-gold-500 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div>
+          <span class="px-3 py-1 bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs rounded-full font-semibold">Pendidikan Agama Islam</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-gold-400 mt-2">TANDA BACA WAQAF</h2>
+          <p class="text-slate-300 text-sm">Panduan Berhenti & Melanjutkan Bacaan Al-Qur'an (Mushaf Standar Indonesia)</p>
+        </div>
+        <div class="flex items-center gap-3 bg-emerald-950/80 px-4 py-3 rounded-xl border border-emerald-500/40">
+          <div class="text-center">
+            <span class="text-xs text-slate-400 block">Metode Cepat</span>
+            <span class="text-xs font-bold text-gold-400">Ingat Dengan Mudah!</span>
+          </div>
+          <i class="fa-solid fa-lightbulb text-2xl text-gold-400 animate-pulse"></i>
+        </div>
+      </div>
+
+      <!-- Pengertian Waqaf & Ibtida' -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="glass-card rounded-2xl p-5 border-t-2 border-emerald-400 flex items-start space-x-4">
+          <div class="p-3 bg-emerald-600/30 text-gold-400 rounded-xl text-2xl">
+            <i class="fa-solid fa-hand"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-emerald-300">Apa itu Waqaf?</h3>
+            <p class="text-sm text-slate-200 mt-1">
+              <strong class="text-gold-400">Waqaf (وَقَفْ)</strong> secara bahasa artinya berhenti. Menurut istilah tajwid, waqaf adalah menghentikan bacaan Al-Qur'an sejenak pada tempat tertentu untuk bernapas dengan niat melanjutkan kembali bacaan.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border-t-2 border-emerald-400 flex items-start space-x-4">
+          <div class="p-3 bg-emerald-600/30 text-gold-400 rounded-xl text-2xl">
+            <i class="fa-solid fa-play"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-emerald-300">Apa itu Ibtida'?</h3>
+            <p class="text-sm text-slate-200 mt-1">
+              <strong class="text-gold-400">Ibtida' (إِبْتِدَاءْ)</strong> secara bahasa artinya memulai. Menurut istilah tajwid, ibtida' adalah memulai kembali bacaan Al-Qur'an setelah melakukan waqaf.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 TANDA WAQAF UTAMA -->
+      <div class="space-y-4">
+        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-list-check text-gold-400"></i>
+          Enam Tanda Waqaf dalam Mushaf Standar Indonesia
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="cards-waqaf">
+          <!-- Item 1: Lazim -->
+          <div class="glass-card rounded-xl p-5 hover:border-gold-500/60 transition group flex flex-col justify-between">
+            <div class="flex items-center justify-between border-b border-slate-700/60 pb-3 mb-3">
+              <span class="w-8 h-8 rounded-full bg-emerald-800 text-gold-400 font-bold flex items-center justify-center text-sm border border-gold-500/30">1</span>
+              <div class="arabic-text text-4xl font-bold text-gold-400 group-hover:scale-110 transition">م</div>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold text-white">Waqaf Lazim</h4>
+              <p class="text-xs text-slate-300 mt-1">Aturan: <strong class="text-red-400">Harus berhenti.</strong></p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-700/40 flex items-center justify-between">
+              <span class="text-[11px] text-slate-400">Rumus Mudah:</span>
+              <span class="px-2.5 py-1 bg-red-600/30 border border-red-500/50 text-red-300 font-bold text-xs rounded-md">STOP</span>
+            </div>
+          </div>
+
+          <!-- Item 2: Al-Waqfu Aula -->
+          <div class="glass-card rounded-xl p-5 hover:border-gold-500/60 transition group flex flex-col justify-between">
+            <div class="flex items-center justify-between border-b border-slate-700/60 pb-3 mb-3">
+              <span class="w-8 h-8 rounded-full bg-emerald-800 text-gold-400 font-bold flex items-center justify-center text-sm border border-gold-500/30">2</span>
+              <div class="arabic-text text-3xl font-bold text-gold-400 group-hover:scale-110 transition">قلي</div>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold text-white">Al-Waqfu Aula</h4>
+              <p class="text-xs text-slate-300 mt-1">Aturan: <strong class="text-amber-300">Berhenti lebih utama.</strong></p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-700/40 flex items-center justify-between">
+              <span class="text-[11px] text-slate-400">Rumus Mudah:</span>
+              <span class="px-2.5 py-1 bg-amber-600/30 border border-amber-500/50 text-amber-300 font-bold text-xs rounded-md">STOP lebih baik</span>
+            </div>
+          </div>
+
+          <!-- Item 3: Waqaf Ja'iz -->
+          <div class="glass-card rounded-xl p-5 hover:border-gold-500/60 transition group flex flex-col justify-between">
+            <div class="flex items-center justify-between border-b border-slate-700/60 pb-3 mb-3">
+              <span class="w-8 h-8 rounded-full bg-emerald-800 text-gold-400 font-bold flex items-center justify-center text-sm border border-gold-500/30">3</span>
+              <div class="arabic-text text-4xl font-bold text-gold-400 group-hover:scale-110 transition">ج</div>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold text-white">Waqaf Ja'iz</h4>
+              <p class="text-xs text-slate-300 mt-1">Aturan: <strong class="text-blue-300">Boleh berhenti atau terus.</strong></p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-700/40 flex items-center justify-between">
+              <span class="text-[11px] text-slate-400">Rumus Mudah:</span>
+              <span class="px-2.5 py-1 bg-blue-600/30 border border-blue-500/50 text-blue-300 font-bold text-xs rounded-md">PILIH</span>
+            </div>
+          </div>
+
+          <!-- Item 4: Waqaf Mu'anaqah -->
+          <div class="glass-card rounded-xl p-5 hover:border-gold-500/60 transition group flex flex-col justify-between">
+            <div class="flex items-center justify-between border-b border-slate-700/60 pb-3 mb-3">
+              <span class="w-8 h-8 rounded-full bg-emerald-800 text-gold-400 font-bold flex items-center justify-center text-sm border border-gold-500/30">4</span>
+              <div class="arabic-text text-3xl font-bold text-gold-400 group-hover:scale-110 transition">∴ ∴</div>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold text-white">Waqaf Mu'anaqah</h4>
+              <p class="text-xs text-slate-300 mt-1">Aturan: <strong class="text-purple-300">Berhenti pada salah satu dari dua tanda titik tiga.</strong></p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-700/40 flex items-center justify-between">
+              <span class="text-[11px] text-slate-400">Rumus Mudah:</span>
+              <span class="px-2.5 py-1 bg-purple-600/30 border border-purple-500/50 text-purple-300 font-bold text-xs rounded-md">Pilih SATU</span>
+            </div>
+          </div>
+
+          <!-- Item 5: Al-Waslu Aula -->
+          <div class="glass-card rounded-xl p-5 hover:border-gold-500/60 transition group flex flex-col justify-between">
+            <div class="flex items-center justify-between border-b border-slate-700/60 pb-3 mb-3">
+              <span class="w-8 h-8 rounded-full bg-emerald-800 text-gold-400 font-bold flex items-center justify-center text-sm border border-gold-500/30">5</span>
+              <div class="arabic-text text-3xl font-bold text-gold-400 group-hover:scale-110 transition">صلى</div>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold text-white">Al-Waslu Aula</h4>
+              <p class="text-xs text-slate-300 mt-1">Aturan: <strong class="text-emerald-300">Terus lebih utama.</strong></p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-700/40 flex items-center justify-between">
+              <span class="text-[11px] text-slate-400">Rumus Mudah:</span>
+              <span class="px-2.5 py-1 bg-emerald-600/30 border border-emerald-500/50 text-emerald-300 font-bold text-xs rounded-md">LANJUT lebih baik</span>
+            </div>
+          </div>
+
+          <!-- Item 6: La Waqfa Fih -->
+          <div class="glass-card rounded-xl p-5 hover:border-gold-500/60 transition group flex flex-col justify-between">
+            <div class="flex items-center justify-between border-b border-slate-700/60 pb-3 mb-3">
+              <span class="w-8 h-8 rounded-full bg-emerald-800 text-gold-400 font-bold flex items-center justify-center text-sm border border-gold-500/30">6</span>
+              <div class="arabic-text text-4xl font-bold text-gold-400 group-hover:scale-110 transition">لا</div>
+            </div>
+            <div>
+              <h4 class="text-lg font-bold text-white">La Waqfa Fih</h4>
+              <p class="text-xs text-slate-300 mt-1">Aturan: <strong class="text-teal-300">Tidak boleh berhenti di tengah ayat, tetapi boleh berhenti di akhir ayat.</strong></p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-700/40 flex items-center justify-between">
+              <span class="text-[11px] text-slate-400">Rumus Mudah:</span>
+              <span class="px-2.5 py-1 bg-teal-600/30 border border-teal-500/50 text-teal-300 font-bold text-xs rounded-md">LANJUT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catatan Penting & Sumber Materi -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="md:col-span-2 glass-card rounded-2xl p-5 bg-gradient-to-r from-emerald-950/80 to-slate-900 border-l-4 border-l-gold-400 flex items-center space-x-4">
+          <div class="text-4xl text-gold-400">
+            <i class="fa-solid fa-bookmark"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-base">Catatan Penting Guru!</h4>
+            <p class="text-xs text-slate-300 mt-1">
+              "Perhatikan selalu hubungan makna ayat Al-Qur'an ketika membaca, dan selalu ikuti bimbingan guru agar bacaan tartil dan benar."
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border border-slate-700/60">
+          <h4 class="font-bold text-emerald-300 text-xs uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-book text-gold-400"></i> Sumber Rujukan
+          </h4>
+          <ul class="text-xs text-slate-300 space-y-1">
+            <li>• Kemenag RI, Pedoman Pentashihan Mushaf Al-Qur'an</li>
+            <li>• Panduan Belajar Membaca Mushaf Al-Qur'an Standar Indonesia</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN GAME EDUKASI INTERAKTIF (1 Player & 2 Player PID Split Screen) -->
+    <section id="page-game" class="w-full hidden fade-in space-y-6">
+      <!-- Top Game Bar -->
+      <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-gold-400 flex items-center gap-2">
+            <i class="fa-solid fa-gamepad"></i> ARENA GAME INTERAKTIF
+          </h2>
+          <p class="text-xs text-slate-300">Mendukung Sentuhan Touchscreen Layar PID (Papan Informasi Digital)</p>
+        </div>
+
+        <!-- Player Mode Selection Switcher -->
+        <div class="flex items-center space-x-2 bg-slate-900/80 p-1.5 rounded-xl border border-emerald-500/30">
+          <button onclick="setGameMode('1P')" id="btn-mode-1p" class="touch-btn px-4 py-2 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow">
+            <i class="fa-solid fa-user mr-1"></i> 1 Player
+          </button>
+          <button onclick="setGameMode('2P')" id="btn-mode-2p" class="touch-btn px-4 py-2 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white">
+            <i class="fa-solid fa-user-group mr-1"></i> 2 Player (Versus PID)
+          </button>
+        </div>
+      </div>
+
+      <!-- Game Menu Selection Tabs -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <button onclick="launchSubGame('aducepat')" class="touch-btn glass-card p-5 rounded-2xl text-left border-t-4 border-gold-400 hover:border-gold-300 transition group">
+          <div class="flex items-center justify-between">
+            <div class="p-3 bg-gold-500/20 text-gold-400 rounded-xl text-2xl group-hover:scale-110 transition">
+              <i class="fa-solid fa-bolt"></i>
+            </div>
+            <span class="text-[10px] px-2 py-1 rounded bg-emerald-800/60 text-emerald-300 font-mono">TIPE A</span>
+          </div>
+          <h3 class="text-base font-bold text-white mt-3">1. Adu Cepat Waqaf</h3>
+          <p class="text-xs text-slate-300 mt-1">Uji kecepatan menekan makna tanda waqaf yang muncul!</p>
+        </button>
+
+        <button onclick="launchSubGame('tebakgambar')" class="touch-btn glass-card p-5 rounded-2xl text-left border-t-4 border-emerald-400 hover:border-emerald-300 transition group">
+          <div class="flex items-center justify-between">
+            <div class="p-3 bg-emerald-500/20 text-emerald-400 rounded-xl text-2xl group-hover:scale-110 transition">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <span class="text-[10px] px-2 py-1 rounded bg-emerald-800/60 text-emerald-300 font-mono">TIPE B</span>
+          </div>
+          <h3 class="text-base font-bold text-white mt-3">2. Tebak Tanda & Arti</h3>
+          <p class="text-xs text-slate-300 mt-1">Pilih pasangan tanda waqaf dan hukum bacaannya yang tepat!</p>
+        </button>
+
+        <button onclick="launchSubGame('puzzle')" class="touch-btn glass-card p-5 rounded-2xl text-left border-t-4 border-blue-400 hover:border-blue-300 transition group">
+          <div class="flex items-center justify-between">
+            <div class="p-3 bg-blue-500/20 text-blue-400 rounded-xl text-2xl group-hover:scale-110 transition">
+              <i class="fa-solid fa-puzzle-piece"></i>
+            </div>
+            <span class="text-[10px] px-2 py-1 rounded bg-emerald-800/60 text-emerald-300 font-mono">TIPE C</span>
+          </div>
+          <h3 class="text-base font-bold text-white mt-3">3. Susun Kategori Waqaf</h3>
+          <p class="text-xs text-slate-300 mt-1">Cocokkan kartu simbol ke dalam kotak kategori bertuliskan hukumnya.</p>
+        </button>
+      </div>
+
+      <!-- ACTIVE GAME BOARD CONTAINER -->
+      <div id="game-stage" class="glass-card rounded-2xl p-4 sm:p-6 min-h-[420px] flex flex-col justify-between border-2 border-emerald-500/30 relative">
+        <!-- Inside populated dynamically via JavaScript -->
+        <div class="text-center py-16">
+          <i class="fa-solid fa-gamepad text-6xl text-gold-400/40 animate-bounce mb-3"></i>
+          <h3 class="text-xl font-bold text-slate-200">Silakan Pilih Jenis Game di Atas</h3>
+          <p class="text-xs text-slate-400 mt-1">Dapat dimainkan 1 Siswa atau 2 Siswa (Layar Sentuh PID Bersama)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HALAMAN SOAL LATIHAN (10 PG + 5 Isian) -->
+    <section id="page-latihan" class="w-full hidden fade-in space-y-6">
+      
+      <div class="glass-card rounded-2xl p-6 border-l-4 border-emerald-500 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-gold-400">SOAL LATIHAN INTERAKTIF</h2>
+          <p class="text-xs text-slate-300">Uji Pemahaman Materi: 10 Pilihan Ganda & 5 Soal Isian Singkat</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs bg-emerald-950 border border-emerald-500/40 text-emerald-300 px-3 py-1.5 rounded-lg font-semibold">
+            <i class="fa-solid fa-clock text-gold-400 mr-1"></i> Evaluasi Mandiri
+          </span>
+        </div>
+      </div>
+
+      <!-- Tabs Latihan PG vs Isian -->
+      <div class="flex border-b border-slate-700 space-x-4">
+        <button onclick="switchQuizTab('pg')" id="quiz-tab-pg" class="pb-3 border-b-2 border-gold-400 text-gold-400 font-bold text-sm">
+          Bagian A: Pilihan Ganda (10 Soal)
+        </button>
+        <button onclick="switchQuizTab('isian')" id="quiz-tab-isian" class="pb-3 border-b-2 border-transparent text-slate-400 font-bold text-sm hover:text-white">
+          Bagian B: Isian Singkat (5 Soal)
+        </button>
+      </div>
+
+      <!-- CONTAINER SOAL PG -->
+      <div id="container-pg" class="space-y-6">
+        <form id="form-pg" onsubmit="evaluatePG(event)" class="space-y-6">
+          <div id="list-soal-pg" class="space-y-6">
+            <!-- Dynamic PG Questions Inserted Here -->
+          </div>
+
+          <div class="pt-4 flex items-center justify-between border-t border-slate-700">
+            <div id="score-pg-result" class="text-lg font-bold text-gold-400"></div>
+            <button type="submit" class="touch-btn px-6 py-3 rounded-xl font-bold text-emerald-950 bg-gradient-to-r from-gold-400 to-amber-500 hover:brightness-110 shadow-lg">
+              <i class="fa-solid fa-paper-plane mr-2"></i> Periksa Jawaban PG
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- CONTAINER SOAL ISIAN -->
+      <div id="container-isian" class="hidden space-y-6">
+        <form id="form-isian" onsubmit="evaluateIsian(event)" class="space-y-6">
+          <div id="list-soal-isian" class="space-y-6">
+            <!-- Dynamic Isian Questions Inserted Here -->
+          </div>
+
+          <div class="pt-4 flex items-center justify-between border-t border-slate-700">
+            <div id="score-isian-result" class="text-lg font-bold text-gold-400"></div>
+            <button type="submit" class="touch-btn px-6 py-3 rounded-xl font-bold text-emerald-950 bg-gradient-to-r from-gold-400 to-amber-500 hover:brightness-110 shadow-lg">
+              <i class="fa-solid fa-check-double mr-2"></i> Kumpul & Lihat Kunci Jawaban
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 5. HALAMAN REFLEKSI -->
+    <section id="page-refleksi" class="w-full hidden fade-in space-y-6">
+      <div class="glass-card rounded-2xl p-6 border-t-4 border-gold-400 text-center max-w-3xl mx-auto space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-800/60 border-2 border-gold-400 text-gold-400 flex items-center justify-center text-3xl mx-auto shadow-lg">
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <h2 class="text-2xl font-extrabold text-white">REFLEKSI DIRI & PEMAHAMAN</h2>
+        <p class="text-xs text-slate-300">Mari me-refleksikan pembelajaran tanda waqaf yang telah kita pelajari hari ini.</p>
+        
+        <form onsubmit="saveRefleksi(event)" class="text-left space-y-4 pt-4">
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-emerald-500/30 space-y-2">
+            <label class="block text-sm font-semibold text-gold-300">1. Seberapa paham kamu tentang 6 tanda waqaf dalam Mushaf Standar Indonesia?</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <label class="p-2.5 rounded-lg border border-slate-700 bg-slate-800/80 hover:border-gold-400 flex items-center space-x-2 text-xs cursor-pointer">
+                <input type="radio" name="ref-paham" value="Sangat Paham" required class="text-gold-500 focus:ring-0">
+                <span>Sangat Paham</span>
+              </label>
+              <label class="p-2.5 rounded-lg border border-slate-700 bg-slate-800/80 hover:border-gold-400 flex items-center space-x-2 text-xs cursor-pointer">
+                <input type="radio" name="ref-paham" value="Paham" class="text-gold-500 focus:ring-0">
+                <span>Paham</span>
+              </label>
+              <label class="p-2.5 rounded-lg border border-slate-700 bg-slate-800/80 hover:border-gold-400 flex items-center space-x-2 text-xs cursor-pointer">
+                <input type="radio" name="ref-paham" value="Cukup" class="text-gold-500 focus:ring-0">
+                <span>Cukup Paham</span>
+              </label>
+              <label class="p-2.5 rounded-lg border border-slate-700 bg-slate-800/80 hover:border-gold-400 flex items-center space-x-2 text-xs cursor-pointer">
+                <input type="radio" name="ref-paham" value="Perlu Belajar Lagi" class="text-gold-500 focus:ring-0">
+                <span>Perlu Belajar Lagi</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-emerald-500/30 space-y-2">
+            <label class="block text-sm font-semibold text-gold-300">2. Apa tanda waqaf yang menurutmu paling mudah diingat dan mengapa?</label>
+            <textarea id="ref-mudah" rows="2" required placeholder="Tuliskan alasanmu di sini..." class="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-gold-500"></textarea>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-900/60 border border-emerald-500/30 space-y-2">
+            <label class="block text-sm font-semibold text-gold-300">3. Komitmenmu dalam membaca Al-Qur'an secara tartil sehari-hari:</label>
+            <textarea id="ref-komitmen" rows="2" required placeholder="Contoh: Saya akan lebih memperhatikan tanda waqaf lazim dan al-waqfu aula saat mengaji..." class="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-gold-500"></textarea>
+          </div>
+
+          <button type="submit" class="touch-btn w-full py-3 rounded-xl font-bold text-emerald-950 bg-gradient-to-r from-gold-400 to-amber-500 hover:brightness-110 shadow-lg">
+            <i class="fa-solid fa-floppy-disk mr-2"></i> Simpan Refleksi Saya
+          </button>
+        </form>
+
+        <div id="refleksi-saved-msg" class="hidden p-4 rounded-xl bg-emerald-900/80 border border-emerald-400 text-emerald-200 text-xs text-left">
+          <i class="fa-solid fa-circle-check text-gold-400 mr-2 text-base"></i>
+          Refleksi berhasil disimpan! Semoga Allah SWT senantiasa memberikan kemudahan dan keberkahan dalam mempelajari serta membaca Al-Qur'an.
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HALAMAN IDENTITAS GURU & SEKOLAH -->
+    <section id="page-identitas" class="w-full hidden fade-in max-w-3xl mx-auto">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border-t-4 border-gold-400 space-y-6">
+        <div class="text-center space-y-2 border-b border-slate-700/60 pb-6">
+          <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-emerald-700 to-emerald-900 border-4 border-gold-400 shadow-xl flex items-center justify-center text-gold-400 text-4xl">
+            <i class="fa-solid fa-user-graduate"></i>
+          </div>
+          <h2 class="text-2xl font-extrabold text-white mt-3">PROFIL GURU & MEDIA</h2>
+          <p class="text-xs text-slate-300">Media Pembelajaran Interaktif (MPI) Pendidikan Agama Islam</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/30 space-y-1">
+            <span class="text-[11px] text-slate-400 uppercase font-semibold">Nama Guru Pengampu</span>
+            <p class="text-base font-bold text-gold-400">Mujiburahman, S.Pd.I</p>
+            <p class="text-xs text-slate-300">Guru PAI & Budi Pekerti</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/30 space-y-1">
+            <span class="text-[11px] text-slate-400 uppercase font-semibold">Satuan Pendidikan</span>
+            <p class="text-base font-bold text-emerald-300">SMPN 1 Kelp. Barat</p>
+            <p class="text-xs text-slate-300">Sekolah Menengah Pertama</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/30 space-y-1">
+            <span class="text-[11px] text-slate-400 uppercase font-semibold">Mata Pelajaran & Kelas</span>
+            <p class="text-base font-bold text-white">PAI & Budi Pekerti</p>
+            <p class="text-xs text-slate-300">Kelas 9 / Semester 1</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/30 space-y-1">
+            <span class="text-[11px] text-slate-400 uppercase font-semibold">Topik Pembelajaran</span>
+            <p class="text-base font-bold text-gold-400">Tanda-Tanda Waqaf</p>
+            <p class="text-xs text-slate-300">Mushaf Standar Indonesia</p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-700/60 text-xs text-slate-300 space-y-2">
+          <h4 class="font-bold text-gold-400 flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-info"></i> Deskripsi Penggunaan Media
+          </h4>
+          <p>
+            Media Pembelajaran Interaktif ini dirancang untuk memudahkan siswa kelas 9 dalam mengenali, memahami, dan mempraktikkan 6 tanda waqaf utama sesuai Pedoman Pentashihan Mushaf Al-Qur'an Kementerian Agama Republik Indonesia.
+          </p>
+          <p>
+            Dilengkapi fitur <strong>Adu Cepat</strong>, <strong>Tebak Gambar</strong>, dan <strong>Puzzle Waqaf</strong> yang dapat dimainkan secara mandiri maupun 2 pemain sekaligus menggunakan layar sentuh PID.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="app-footer" class="hidden glass-card border-t border-emerald-500/20 py-3 text-center text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>© Media Pembelajaran Interaktif PAI Kelas 9 - Tanda Waqaf</div>
+      <div class="text-gold-400 font-medium">Karya: Mujiburahman, S.Pd.I (SMPN 1 Kelp. Barat)</div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    /* ==========================================
+       AUDIO SYNTHESIS (Web Audio API)
+       ========================================== */
+    let audioEnabled = true;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSound(type) {
+      if (!audioEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.08);
+        } else if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+          osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+          gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.25);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(180, audioCtx.currentTime + 0.1);
+          gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.25);
+        }
+      } catch (e) {
+        console.log("Audio Error", e);
+      }
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const btn = document.getElementById('audio-btn');
+      if (audioEnabled) {
+        btn.innerHTML = `<i class="fa-solid fa-volume-high text-base"></i>`;
+        playSound('click');
+      } else {
+        btn.innerHTML = `<i class="fa-solid fa-volume-xmark text-base text-slate-500"></i>`;
+      }
+    }
+
+    /* ==========================================
+       STATE & APP CONTROL
+       ========================================== */
+    let currentUser = { nama: '', absen: '' };
+
+    const DATA_WAQAF = [
+      { id: 1, simbol: 'م', nama: 'Waqaf Lazim', arti: 'Harus berhenti.', rumus: 'STOP', color: 'red' },
+      { id: 2, simbol: 'قلي', nama: 'Al-Waqfu Aula', arti: 'Berhenti lebih utama.', rumus: 'STOP lebih baik', color: 'amber' },
+      { id: 3, simbol: 'ج', nama: 'Waqaf Ja\'iz', arti: 'Boleh berhenti atau terus.', rumus: 'PILIH', color: 'blue' },
+      { id: 4, simbol: '∴ ∴', nama: 'Waqaf Mu\'anaqah', arti: 'Berhenti pada salah satu dari dua tanda.', rumus: 'Pilih SATU', color: 'purple' },
+      { id: 5, simbol: 'صلى', nama: 'Al-Waslu Aula', arti: 'Terus lebih utama.', rumus: 'LANJUT lebih baik', color: 'emerald' },
+      { id: 6, simbol: 'لا', nama: 'La Waqfa Fih', arti: 'Tidak boleh berhenti di tengah ayat.', rumus: 'LANJUT', color: 'teal' }
+    ];
+
+    function handleLogin(e) {
+      e.preventDefault();
+      playSound('click');
+      const nama = document.getElementById('input-nama').value.trim();
+      const absen = document.getElementById('input-absen').value.trim();
+
+      if (!nama || !absen) return;
+
+      currentUser.nama = nama;
+      currentUser.absen = absen;
+
+      document.getElementById('user-display-name').innerText = nama;
+      document.getElementById('user-display-no').innerText = 'No. Absen: ' + absen;
+
+      document.getElementById('app-header').classList.remove('hidden');
+      document.getElementById('app-footer').classList.remove('hidden');
+
+      switchTab('materi');
+    }
+
+    function logout() {
+      playSound('click');
+      document.getElementById('app-header').classList.add('hidden');
+      document.getElementById('app-footer').classList.add('hidden');
+      hideAllSections();
+      document.getElementById('page-login').classList.remove('hidden');
+    }
+
+    function hideAllSections() {
+      ['login', 'materi', 'game', 'latihan', 'refleksi', 'identitas'].forEach(id => {
+        const el = document.getElementById('page-' + id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+
+    function switchTab(tabId) {
+      playSound('click');
+      hideAllSections();
+      document.getElementById('page-' + tabId).classList.remove('hidden');
+
+      // Update Nav buttons styling
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.remove('bg-emerald-600', 'text-white', 'shadow');
+        btn.classList.add('text-slate-300');
+      });
+
+      const activeNav = document.getElementById('nav-' + tabId);
+      if (activeNav) {
+        activeNav.classList.add('bg-emerald-600', 'text-white', 'shadow');
+        activeNav.classList.remove('text-slate-300');
+      }
+
+      if (tabId === 'latihan') {
+        initSoalPG();
+        initSoalIsian();
+      }
+    }
+
+    /* ==========================================
+       GAME ENGINE & MODES (1P & 2P Split Screen)
+       ========================================== */
+    let gameMode = '1P'; // '1P' or '2P'
+    let currentSubGame = 'aducepat';
+
+    function setGameMode(mode) {
+      playSound('click');
+      gameMode = mode;
+      const b1 = document.getElementById('btn-mode-1p');
+      const b2 = document.getElementById('btn-mode-2p');
+
+      if (mode === '1P') {
+        b1.className = 'touch-btn px-4 py-2 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow';
+        b2.className = 'touch-btn px-4 py-2 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white';
+      } else {
+        b2.className = 'touch-btn px-4 py-2 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow';
+        b1.className = 'touch-btn px-4 py-2 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white';
+      }
+
+      launchSubGame(currentSubGame);
+    }
+
+    function launchSubGame(type) {
+      playSound('click');
+      currentSubGame = type;
+      const stage = document.getElementById('game-stage');
+
+      if (type === 'aducepat') {
+        renderAduCepatGame(stage);
+      } else if (type === 'tebakgambar') {
+        renderTebakGambarGame(stage);
+      } else if (type === 'puzzle') {
+        renderPuzzleGame(stage);
+      }
+    }
+
+    /* GAME 1: ADU CEPAT */
+    let aduState = { p1Score: 0, p2Score: 0, target: null };
+
+    function renderAduCepatGame(container) {
+      aduState = { p1Score: 0, p2Score: 0, target: getRandomWaqaf() };
+
+      if (gameMode === '1P') {
+        container.innerHTML = `
+          <div class="space-y-4 text-center">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+              <span class="text-xs font-bold text-gold-400"><i class="fa-solid fa-user"></i> Player 1: ${currentUser.nama}</span>
+              <span class="text-sm font-extrabold text-white">Skor: <span id="p1-score-val">0</span></span>
+            </div>
+            
+            <div class="py-4">
+              <span class="text-xs text-slate-400 block uppercase">Cari Simbol Waqaf Untuk Arti Berikut:</span>
+              <div class="text-xl sm:text-2xl font-extrabold text-gold-400 mt-1" id="target-arti">${aduState.target.arti} (${aduState.target.rumus})</div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="adu-options">
+              ${renderAduButtons('P1')}
+            </div>
+          </div>
+        `;
+      } else {
+        // 2 Player PID Split Screen Mode
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 h-full">
+            <!-- PLAYER 1 ZONE (LEFT) -->
+            <div class="p-4 rounded-xl bg-slate-900/80 border-2 border-emerald-500/40 flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-center border-b border-emerald-500/30 pb-2 mb-3">
+                  <span class="text-xs font-bold text-emerald-400"><i class="fa-solid fa-user"></i> PLAYER 1 (Kiri)</span>
+                  <span class="text-base font-bold text-gold-400">Skor: <span id="p1-score-val">0</span></span>
+                </div>
+                <p class="text-xs text-slate-300 font-bold mb-2">Pilih Simbol: <span class="text-gold-400">${aduState.target.rumus}</span></p>
+                <div class="grid grid-cols-2 gap-2">
+                  ${renderAduButtons('P1')}
+                </div>
+              </div>
+            </div>
+
+            <!-- PLAYER 2 ZONE (RIGHT) -->
+            <div class="p-4 rounded-xl bg-slate-900/80 border-2 border-gold-500/40 flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-center border-b border-gold-500/30 pb-2 mb-3">
+                  <span class="text-xs font-bold text-gold-400"><i class="fa-solid fa-user-ninja"></i> PLAYER 2 (Kanan)</span>
+                  <span class="text-base font-bold text-gold-400">Skor: <span id="p2-score-val">0</span></span>
+                </div>
+                <p class="text-xs text-slate-300 font-bold mb-2">Pilih Simbol: <span class="text-gold-400">${aduState.target.rumus}</span></p>
+                <div class="grid grid-cols-2 gap-2">
+                  ${renderAduButtons('P2')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function getRandomWaqaf() {
+      return DATA_WAQAF[Math.floor(Math.random() * DATA_WAQAF.length)];
+    }
+
+    function renderAduButtons(player) {
+      // Shuffle Waqaf items
+      const shuffled = [...DATA_WAQAF].sort(() => 0.5 - Math.random());
+      return shuffled.map(w => `
+        <button onclick="checkAduAnswer('${player}', ${w.id})" class="touch-btn p-3 rounded-xl bg-emerald-950 hover:bg-emerald-800 border border-emerald-500/40 flex flex-col items-center justify-center space-y-1">
+          <span class="arabic-text text-3xl font-bold text-gold-400">${w.simbol}</span>
+          <span class="text-[10px] text-slate-300">${w.nama}</span>
+        </button>
+      `).join('');
+    }
+
+    function checkAduAnswer(player, selectedId) {
+      if (selectedId === aduState.target.id) {
+        playSound('correct');
+        if (player === 'P1') aduState.p1Score += 10;
+        else aduState.p2Score += 10;
+      } else {
+        playSound('wrong');
+        if (player === 'P1') aduState.p1Score = Math.max(0, aduState.p1Score - 5);
+        else aduState.p2Score = Math.max(0, aduState.p2Score - 5);
+      }
+
+      // Update Target & Scores
+      aduState.target = getRandomWaqaf();
+      const p1Val = document.getElementById('p1-score-val');
+      const p2Val = document.getElementById('p2-score-val');
+      if (p1Val) p1Val.innerText = aduState.p1Score;
+      if (p2Val) p2Val.innerText = aduState.p2Score;
+
+      const targetEl = document.getElementById('target-arti');
+      if (targetEl) targetEl.innerText = `${aduState.target.arti} (${aduState.target.rumus})`;
+
+      // Re-render buttons
+      const stage = document.getElementById('game-stage');
+      renderAduCepatGame(stage);
+    }
+
+
+    /* GAME 2: TEBAK TANDA & ARTI */
+    let tebakState = { qIndex: 0, score: 0, questions: [] };
+
+    function renderTebakGambarGame(container) {
+      tebakState.questions = [...DATA_WAQAF].sort(() => 0.5 - Math.random());
+      tebakState.qIndex = 0;
+      tebakState.score = 0;
+      showTebakQuestion(container);
+    }
+
+    function showTebakQuestion(container) {
+      if (tebakState.qIndex >= tebakState.questions.length) {
+        playSound('correct');
+        container.innerHTML = `
+          <div class="text-center py-10 space-y-4">
+            <i class="fa-solid fa-trophy text-6xl text-gold-400 animate-bounce"></i>
+            <h3 class="text-2xl font-bold text-white">Permainan Selesai!</h3>
+            <p class="text-sm text-slate-300">Skor Akhir Tebak Tanda Waqaf Anda: <strong class="text-gold-400 text-xl">${tebakState.score} / ${tebakState.questions.length * 10}</strong></p>
+            <button onclick="renderTebakGambarGame(document.getElementById('game-stage'))" class="touch-btn px-6 py-2.5 bg-emerald-600 text-white font-bold text-xs rounded-xl hover:bg-emerald-500">
+              <i class="fa-solid fa-rotate-right mr-1"></i> Main Lagi
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const q = tebakState.questions[tebakState.qIndex];
+      // Generate options
+      const options = [...DATA_WAQAF].sort(() => 0.5 - Math.random());
+
+      container.innerHTML = `
+        <div class="max-w-md mx-auto space-y-6 text-center">
+          <div class="flex justify-between items-center text-xs text-slate-400 border-b border-slate-700 pb-2">
+            <span>Soal ${tebakState.qIndex + 1} dari ${tebakState.questions.length}</span>
+            <span class="font-bold text-gold-400">Skor: ${tebakState.score}</span>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-emerald-950/80 border-2 border-gold-400/50 shadow-inner">
+            <div class="text-xs text-slate-400 mb-2">Apakah nama dan aturan tanda waqaf berikut?</div>
+            <div class="arabic-text text-6xl font-bold text-gold-400 my-2">${q.simbol}</div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${options.map(opt => `
+              <button onclick="checkTebakAnswer(${opt.id}, ${q.id})" class="touch-btn p-3 text-left rounded-xl bg-slate-900 border border-emerald-500/30 hover:border-gold-400 flex items-center space-x-3">
+                <span class="w-7 h-7 rounded-full bg-emerald-800 text-gold-400 font-bold flex items-center justify-center text-xs">${opt.id}</span>
+                <div>
+                  <div class="text-xs font-bold text-white">${opt.nama}</div>
+                  <div class="text-[10px] text-slate-300">${opt.rumus}</div>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkTebakAnswer(selectedId, correctId) {
+      if (selectedId === correctId) {
+        playSound('correct');
+        tebakState.score += 10;
+      } else {
+        playSound('wrong');
+      }
+      tebakState.qIndex++;
+      showTebakQuestion(document.getElementById('game-stage'));
+    }
+
+
+    /* GAME 3: PUZZLE KATEGORI WAQAF */
+    let puzzleState = { cards: [], placed: {} };
+
+    function renderPuzzleGame(container) {
+      puzzleState.cards = [...DATA_WAQAF].sort(() => 0.5 - Math.random());
+      puzzleState.placed = {};
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="text-center border-b border-slate-700 pb-2">
+            <h3 class="text-sm font-bold text-gold-400">Susun Kartu Simbol Waqaf ke Kotak Rumus yang Tepat</h3>
+            <p class="text-[11px] text-slate-300">Klik kartu simbol lalu klik kotak kategori tujuan!</p>
+          </div>
+
+          <!-- Cards Pool -->
+          <div class="flex flex-wrap gap-2 justify-center p-3 rounded-xl bg-slate-900/60 border border-emerald-500/30" id="puzzle-pool">
+            ${puzzleState.cards.map(c => `
+              <button onclick="selectPuzzleCard(${c.id})" id="pcard-${c.id}" class="touch-btn puzzle-card px-4 py-2 rounded-xl bg-emerald-800 border border-gold-400 flex items-center space-x-2">
+                <span class="arabic-text text-2xl font-bold text-gold-400">${c.simbol}</span>
+                <span class="text-xs text-white font-medium">${c.nama}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Category Boxes -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="puzzle-targets">
+            ${DATA_WAQAF.map(w => `
+              <div onclick="placePuzzleCard(${w.id})" id="ptarget-${w.id}" class="p-3 rounded-xl bg-slate-900/90 border-2 border-dashed border-slate-700 hover:border-gold-400 transition min-h-[90px] flex flex-col justify-between cursor-pointer">
+                <span class="text-[11px] font-bold text-gold-400">${w.rumus}</span>
+                <div class="placed-holder text-center text-xs text-slate-500 py-1">[ Klik Tempel Di Sini ]</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="text-center pt-2">
+            <button onclick="checkPuzzleCompletion()" class="touch-btn px-6 py-2 bg-gradient-to-r from-gold-400 to-amber-500 text-emerald-950 font-extrabold text-xs rounded-xl shadow">
+              <i class="fa-solid fa-circle-check mr-1"></i> Periksa Hasil Puzzle
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    let selectedPuzzleId = null;
+
+    function selectPuzzleCard(id) {
+      playSound('click');
+      selectedPuzzleId = id;
+      document.querySelectorAll('.puzzle-card').forEach(el => el.classList.remove('ring-2', 'ring-gold-400'));
+      const btn = document.getElementById('pcard-' + id);
+      if (btn) btn.classList.add('ring-2', 'ring-gold-400');
+    }
+
+    function placePuzzleCard(targetId) {
+      if (!selectedPuzzleId) return;
+      playSound('click');
+
+      const cardData = DATA_WAQAF.find(d => d.id === selectedPuzzleId);
+      puzzleState.placed[targetId] = cardData;
+
+      const targetEl = document.getElementById('ptarget-' + targetId);
+      if (targetEl) {
+        targetEl.querySelector('.placed-holder').innerHTML = `
+          <span class="arabic-text text-2xl font-bold text-gold-400">${cardData.simbol}</span>
+          <span class="text-[10px] text-emerald-300 block">${cardData.nama}</span>
+        `;
+        targetEl.classList.remove('border-dashed', 'border-slate-700');
+        targetEl.classList.add('border-solid', 'border-emerald-500');
+      }
+
+      // Hide card from pool
+      const cardEl = document.getElementById('pcard-' + selectedPuzzleId);
+      if (cardEl) cardEl.classList.add('opacity-30', 'pointer-events-none');
+
+      selectedPuzzleId = null;
+    }
+
+    function checkPuzzleCompletion() {
+      let correctCount = 0;
+      Object.keys(puzzleState.placed).forEach(targetId => {
+        if (parseInt(targetId) === puzzleState.placed[targetId].id) {
+          correctCount++;
+        }
+      });
+
+      if (correctCount === DATA_WAQAF.length) {
+        playSound('correct');
+        alert("Luar Biasa! Semua kartu tanda waqaf telah disusun pada kategori yang tepat!");
+      } else {
+        playSound('wrong');
+        alert(`Kamu berhasil mencocokkan ${correctCount} dari ${DATA_WAQAF.length} tanda waqaf secara tepat. Coba periksa kembali!`);
+      }
+    }
+
+
+    /* ==========================================
+       SOAL LATIHAN INTERAKTIF (10 PG + 5 ISIAN)
+       ========================================== */
+    const SOAL_PG = [
+      { id: 1, q: "Waqaf secara bahasa memiliki arti...", options: ["Memulai", "Berhenti", "Menyambung", "Membaca"], ans: 1 },
+      { id: 2, q: "Simbol waqaf 'م' menandakan Waqaf Lazim, artinya adalah...", options: ["Harus berhenti", "Boleh berhenti atau terus", "Terus lebih utama", "Tidak boleh berhenti"], ans: 0 },
+      { id: 3, q: "Tanda waqaf 'قلي' (Al-Waqfu Aula) memiliki hukum bacaan...", options: ["Terus lebih utama", "Berhenti lebih utama", "Pilih salah satu", "Dilarang berhenti"], ans: 1 },
+      { id: 4, q: "Jika kita menjumpai tanda waqaf 'ج' (Waqaf Ja'iz), maka kita...", options: ["Harus berhenti", "Boleh berhenti atau terus", "Harus terus", "Berhenti pada akhir ayat saja"], ans: 1 },
+      { id: 5, q: "Tanda waqaf titik tiga (∴ ∴) dinamakan Waqaf Mu'anaqah. Caranya adalah...", options: ["Berhenti di kedua tanda", "Berhenti pada salah satu dari dua tanda", "Tidak berhenti sama sekali", "Berhenti hanya di akhir ayat"], ans: 1 },
+      { id: 6, q: "Simbol 'صلى' (Al-Waslu Aula) memberikan petunjuk bahwa...", options: ["Terus lebih utama", "Berhenti lebih utama", "Harus berhenti", "Dilarang lanjut"], ans: 0 },
+      { id: 7, q: "Tanda waqaf 'لا' (La Waqfa Fih) artinya tidak boleh berhenti jika berada di...", options: ["Akhir ayat", "Awal surat", "Tengah ayat", "Akhir juz"], ans: 2 },
+      { id: 8, q: "Memulai kembali bacaan Al-Qur'an setelah berhenti sejenak disebut...", options: ["Waqaf", "Ibtida'", "Wasal", "Saktah"], ans: 1 },
+      { id: 9, q: "Berikut ini yang merupakan contoh waqaf yang menunjukkan 'LANJUT lebih baik' adalah...", options: ["م", "قلي", "صلى", "ج"], ans: 2 },
+      { id: 10, q: "Pedoman Tanda Baca Waqaf yang digunakan dalam media ini mengacu pada...", options: ["Mushaf Standar Indonesia Kemenag RI", "Mushaf Madinah", "Mushaf Kuno", "Mushaf Bahriyyah"], ans: 0 }
+    ];
+
+    const SOAL_ISIAN = [
+      { id: 1, q: "Menghentikan bacaan Al-Qur'an pada tempat tertentu untuk bernapas sejenak disebut...", ansKey: "waqaf", exp: "Waqaf adalah menghentikan bacaan pada tempat tertentu." },
+      { id: 2, q: "Tanda waqaf 'م' mewakili jenis waqaf...", ansKey: "lazim", exp: "Simbol م adalah Waqaf Lazim (Harus berhenti)." },
+      { id: 3, q: "Waqaf Ja'iz dilambangkan dengan huruf hijaiyah...", ansKey: "jim", exp: "Huruf 'ج' adalah lambang Waqaf Ja'iz." },
+      { id: 4, q: "Pada waqaf Mu'anaqah (∴ ∴), pembaca diperbolehkan berhenti pada ... dari dua tanda titik tiga.", ansKey: "satu", exp: "Berhenti pada salah satu dari dua tanda." },
+      { id: 5, q: "Memulai kembali bacaan Al-Qur'an setelah waqaf disebut istilah...", ansKey: "ibtida'", exp: "Ibtida' berarti memulai kembali bacaan." }
+    ];
+
+    function switchQuizTab(tab) {
+      playSound('click');
+      const cPg = document.getElementById('container-pg');
+      const cIsian = document.getElementById('container-isian');
+      const tPg = document.getElementById('quiz-tab-pg');
+      const tIsian = document.getElementById('quiz-tab-isian');
+
+      if (tab === 'pg') {
+        cPg.classList.remove('hidden');
+        cIsian.classList.add('hidden');
+        tPg.className = "pb-3 border-b-2 border-gold-400 text-gold-400 font-bold text-sm";
+        tIsian.className = "pb-3 border-b-2 border-transparent text-slate-400 font-bold text-sm hover:text-white";
+      } else {
+        cIsian.classList.remove('hidden');
+        cPg.classList.add('hidden');
+        tIsian.className = "pb-3 border-b-2 border-gold-400 text-gold-400 font-bold text-sm";
+        tPg.className = "pb-3 border-b-2 border-transparent text-slate-400 font-bold text-sm hover:text-white";
+      }
+    }
+
+    function initSoalPG() {
+      const container = document.getElementById('list-soal-pg');
+      if (container.children.length > 0) return; // already rendered
+
+      container.innerHTML = SOAL_PG.map((s, idx) => `
+        <div class="glass-card p-5 rounded-2xl border border-slate-700/60 space-y-3">
+          <div class="flex items-start space-x-3">
+            <span class="w-7 h-7 rounded-full bg-emerald-800 text-gold-400 font-bold flex items-center justify-center text-xs flex-shrink-0">${idx + 1}</span>
+            <p class="text-sm font-semibold text-white mt-0.5">${s.q}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-10">
+            ${s.options.map((opt, oIdx) => `
+              <label class="p-2.5 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-gold-400/60 flex items-center space-x-2 text-xs cursor-pointer">
+                <input type="radio" name="pg-${s.id}" value="${oIdx}" required class="text-gold-500 focus:ring-0">
+                <span class="text-slate-200">${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function evaluatePG(e) {
+      e.preventDefault();
+      let score = 0;
+      SOAL_PG.forEach(s => {
+        const checked = document.querySelector(`input[name="pg-${s.id}"]:checked`);
+        if (checked && parseInt(checked.value) === s.ans) {
+          score += 10;
+        }
+      });
+
+      playSound(score >= 70 ? 'correct' : 'wrong');
+      const res = document.getElementById('score-pg-result');
+      res.innerHTML = `Skor Pilihan Ganda: <span class="text-emerald-400">${score}</span> / 100`;
+    }
+
+    function initSoalIsian() {
+      const container = document.getElementById('list-soal-isian');
+      if (container.children.length > 0) return; // already rendered
+
+      container.innerHTML = SOAL_ISIAN.map((s, idx) => `
+        <div class="glass-card p-5 rounded-2xl border border-slate-700/60 space-y-3">
+          <div class="flex items-start space-x-3">
+            <span class="w-7 h-7 rounded-full bg-emerald-800 text-gold-400 font-bold flex items-center justify-center text-xs flex-shrink-0">${idx + 1}</span>
+            <div class="w-full">
+              <p class="text-sm font-semibold text-white mt-0.5 mb-2">${s.q}</p>
+              <input type="text" id="isian-input-${s.id}" placeholder="Tuliskan jawaban singkat..." 
+                class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-gold-500">
+              <div id="exp-isian-${s.id}" class="hidden mt-2 p-2.5 rounded-lg bg-emerald-950/80 border border-emerald-500/30 text-xs text-emerald-300">
+                <i class="fa-solid fa-key text-gold-400 mr-1"></i> <strong>Kunci & Penjelasan:</strong> ${s.exp}
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function evaluateIsian(e) {
+      e.preventDefault();
+      playSound('correct');
+      SOAL_ISIAN.forEach(s => {
+        const expEl = document.getElementById('exp-isian-' + s.id);
+        if (expEl) expEl.classList.remove('hidden');
+      });
+
+      const res = document.getElementById('score-isian-result');
+      res.innerHTML = `<span class="text-emerald-400 text-sm"><i class="fa-solid fa-circle-check mr-1"></i> Kunci Jawaban & Pembahasan Telah Dimuat</span>`;
+    }
+
+    /* ==========================================
+       REFLEKSI
+       ========================================== */
+    function saveRefleksi(e) {
+      e.preventDefault();
+      playSound('correct');
+      document.getElementById('refleksi-saved-msg').classList.remove('hidden');
+    }
+
+    // Initialize Game stage default on load
+    window.onload = function() {
+      launchSubGame('aducepat');
+    };
+  </script>
+</body>
+</html>
